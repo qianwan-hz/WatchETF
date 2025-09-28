@@ -1,0 +1,575 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    color: #2c3e50;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.status-indicator {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.status-indicator.trading {
+    background: #e8f5e8;
+    color: #27ae60;
+    border: 2px solid #27ae60;
+}
+
+.status-indicator.closed {
+    background: #fdf2f2;
+    color: #e74c3c;
+    border: 2px solid #e74c3c;
+}
+
+#last-update {
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+.refresh-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.refresh-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+.refresh-btn:active {
+    transform: translateY(0);
+}
+
+/* 汇总区域 */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+/* 响应式设计 */
+@media (max-width: 1600px) {
+    .summary {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .summary {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .summary {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+.summary-item {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.summary-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.summary-label {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.summary-value {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    transition: color 0.3s ease;
+}
+
+.summary-percent {
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.positive {
+    color: #e74c3c !important;
+}
+
+.negative {
+    color: #27ae60 !important;
+}
+
+/* 标签页 */
+.etf-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid transparent;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    color: #2c3e50;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.95);
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    background: white;
+    border-color: #3498db;
+    color: #3498db;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+}
+
+/* 表格容器 */
+.table-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: rgba(52, 152, 219, 0.1);
+    border-bottom: 1px solid rgba(52, 152, 219, 0.2);
+}
+
+.stock-count {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* 分页 */
+.pagination {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.page-btn {
+    background: white;
+    border: 2px solid #e0e0e0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    min-width: 36px;
+    text-align: center;
+}
+
+.page-btn:hover {
+    border-color: #3498db;
+    color: #3498db;
+}
+
+.page-btn.active {
+    background: #3498db;
+    border-color: #3498db;
+    color: white;
+}
+
+.page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 表格样式 */
+.etf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    table-layout: fixed;
+}
+
+.etf-table th {
+    background: #f8f9fa;
+    padding: 15px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #2c3e50;
+    border-bottom: 2px solid #e9ecef;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* 可排序列样式 */
+.etf-table th[style*="cursor: pointer"] {
+    background: #e8f4f8;
+    transition: background-color 0.2s ease;
+    user-select: none;
+}
+
+.etf-table th[style*="cursor: pointer"]:hover {
+    background: #d1ecf1;
+}
+
+/* 排序状态样式 */
+.etf-table th.sort-asc,
+.etf-table th.sort-desc {
+    background: #3498db;
+    color: white;
+}
+
+.sort-arrow {
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+/* 设置列宽 */
+.etf-table th:nth-child(1) { width: 8%; text-align: right; } /* 序号 */
+.etf-table th:nth-child(2) { width: 18%; text-align: center; } /* 股票名称 */
+.etf-table th:nth-child(3) { width: 12%; text-align: right; } /* 总市值 */
+.etf-table th:nth-child(4) { width: 12%; text-align: right; } /* 成交额 */
+.etf-table th:nth-child(5) { width: 10%; text-align: right; } /* 价格 */
+.etf-table th:nth-child(6) { width: 10%; text-align: right; } /* 涨跌幅 */
+.etf-table th:nth-child(7) { width: 10%; text-align: right; } /* 涨跌额 */
+.etf-table th:nth-child(8) { width: 10%; text-align: right; } /* 股数 */
+.etf-table th:nth-child(9) { width: 10%; text-align: right; } /* 个股变动 */
+.etf-table th:nth-child(10) { width: 10%; text-align: center; } /* 贡献度 */
+
+.etf-table td:nth-child(1) { width: 8%; text-align: right; } /* 序号 */
+.etf-table td:nth-child(2) { width: 18%; text-align: center; } /* 股票名称 */
+.etf-table td:nth-child(3) { width: 12%; text-align: right; } /* 总市值 */
+.etf-table td:nth-child(4) { width: 12%; text-align: right; } /* 成交额 */
+.etf-table td:nth-child(5) { width: 10%; text-align: right; } /* 价格 */
+.etf-table td:nth-child(6) { width: 10%; text-align: right; } /* 涨跌幅 */
+.etf-table td:nth-child(7) { width: 10%; text-align: right; } /* 涨跌额 */
+.etf-table td:nth-child(8) { width: 10%; text-align: right; } /* 股数 */
+.etf-table td:nth-child(9) { width: 10%; text-align: right; } /* 个股变动 */
+.etf-table td:nth-child(10) { width: 10%; text-align: center; } /* 贡献度 */
+
+/* 保持数值列统一右对齐（不包括第2列和第10列） */
+.etf-table td:nth-child(1),
+.etf-table td:nth-child(3),
+.etf-table td:nth-child(4),
+.etf-table td:nth-child(5),
+.etf-table td:nth-child(6),
+.etf-table td:nth-child(7),
+.etf-table td:nth-child(8),
+.etf-table td:nth-child(9) {
+  text-align: right;
+}
+
+/* 确保数据列对齐 */
+.etf-table td:nth-child(3),
+.etf-table td:nth-child(4),
+.etf-table td:nth-child(5),
+.etf-table td:nth-child(6),
+.etf-table td:nth-child(7),
+.etf-table td:nth-child(8) {
+    text-align: right;
+}
+
+.etf-table tbody tr:hover {
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.etf-table tbody tr:nth-child(even) {
+    background-color: rgba(248, 249, 250, 0.5);
+}
+
+.stock-name {
+    font-weight: 600;
+    color: #2c3e50;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center; /* 新增：使名称与代码两行整体居中 */
+}
+
+.stock-name .name {
+    font-weight: 600;
+    color: #2c3e50;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stock-name .code {
+    font-weight: 400;
+    color: #7f8c8d;
+    font-size: 12px;
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 数字格式化 */
+.number {
+    font-family: 'Consolas', 'Monaco', monospace;
+    text-align: right;
+}
+
+/* 确保数据列对齐（不影响第2列与第10列的居中） */
+.etf-table td:nth-child(3),
+.etf-table td:nth-child(4),
+.etf-table td:nth-child(5),
+.etf-table td:nth-child(6),
+.etf-table td:nth-child(7),
+.etf-table td:nth-child(8),
+.etf-table td:nth-child(9) {
+    text-align: right;
+}
+
+/* 加载动画 */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    color: white;
+    font-size: 18px;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading {
+    text-align: center;
+    color: #7f8c8d;
+    font-style: italic;
+    padding: 40px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .status-bar {
+        justify-content: center;
+    }
+    
+    .summary {
+        grid-template-columns: 1fr;
+    }
+    
+    .table-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .etf-table {
+        font-size: 12px;
+    }
+    
+    .etf-table th,
+    .etf-table td {
+        padding: 8px 6px;
+    }
+    
+    .stock-name {
+        max-width: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 24px;
+    }
+    
+    .summary-value {
+        font-size: 20px;
+    }
+    
+    .summary-percent {
+        font-size: 16px;
+    }
+    
+    .tab-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+
+/* 动画效果 */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: none !important;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* 新增：指数汇总区域的行布局和分隔线 */
+.summary-row {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.summary-sep {
+  color: #999;
+  margin: 0 6px;
+}
+
+/* 价格样式，与UsaETF保持一致 */
+.summary-price {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* 红涨绿跌（与现有positive/negative保持同名，避免冲突） */
+.positive { color: #27ae60; }
+.negative { color: #e74c3c; }
+
+/* 价格/涨跌幅变化提示，仅在数值变化时生效 */
+.tick-up {
+  animation: tickUpFlash 0.6s ease-out;
+}
+
+.tick-down {
+  animation: tickDownFlash 0.6s ease-out;
+}
+
+@keyframes tickUpFlash {
+  0% { background-color: rgba(39, 174, 96, 0.2); }
+  100% { background-color: transparent; }
+}
+
+@keyframes tickDownFlash {
+  0% { background-color: rgba(231, 76, 60, 0.2); }
+  100% { background-color: transparent; }
+}
+/* 涨跌家数颜色样式 */
+.count-up { color: #e74c3c; font-weight: 600; }
+.count-flat { color: #7f8c8d; font-weight: 600; }
+.count-down { color: #27ae60; font-weight: 600; }
+

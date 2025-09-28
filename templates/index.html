@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A股大盘实时分析</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>A股大盘实时分析</h1>
+            <div class="status-bar">
+                <span id="trading-status" class="status-indicator">检查中...</span>
+                <span id="last-update">更新时间: --</span>
+                <button id="refresh-btn" class="refresh-btn">手动刷新</button>
+            </div>
+        </header>
+
+        <div class="summary" id="summary">
+            <!-- 上证指数 -->
+            <div class="summary-item">
+                <div class="summary-label">上证指数</div>
+                <div class="summary-price" id="sz50-price">--</div>
+                <div class="summary-row">
+                    <span class="summary-value" id="sz50-change">--</span>
+                    <span class="summary-sep">&nbsp;&nbsp;</span>
+                    <span class="summary-percent" id="sz50-percent">--%</span>
+                </div>
+            </div>
+            <!-- 沪深300 -->
+            <div class="summary-item">
+                <div class="summary-label">沪深300</div>
+                <div class="summary-price" id="hs300-price">--</div>
+                <div class="summary-row">
+                    <span class="summary-value" id="hs300-change">--</span>
+                    <span class="summary-sep">&nbsp;&nbsp;</span>
+                    <span class="summary-percent" id="hs300-percent">--%</span>
+                </div>
+            </div>
+            <!-- 中证500 -->
+            <div class="summary-item">
+                <div class="summary-label">中证500</div>
+                <div class="summary-price" id="zz500-price">--</div>
+                <div class="summary-row">
+                    <span class="summary-value" id="zz500-change">--</span>
+                    <span class="summary-sep">&nbsp;&nbsp;</span>
+                    <span class="summary-percent" id="zz500-percent">--%</span>
+                </div>
+            </div>
+            <!-- 中证1000 -->
+            <div class="summary-item">
+                <div class="summary-label">中证1000</div>
+                <div class="summary-price" id="zz1000-price">--</div>
+                <div class="summary-row">
+                    <span class="summary-value" id="zz1000-change">--</span>
+                    <span class="summary-sep">&nbsp;&nbsp;</span>
+                    <span class="summary-percent" id="zz1000-percent">--%</span>
+                </div>
+            </div>
+            <!-- 科创50 -->
+            <div class="summary-item">
+                <div class="summary-label">科创50</div>
+                <div class="summary-price" id="kc50-price">--</div>
+                <div class="summary-row">
+                    <span class="summary-value" id="kc50-change">--</span>
+                    <span class="summary-sep">&nbsp;&nbsp;</span>
+                    <span class="summary-percent" id="kc50-percent">--%</span>
+                </div>
+            </div>
+            <!-- 创业板 -->
+            <div class="summary-item">
+                <div class="summary-label">创业板</div>
+                <div class="summary-price" id="cyb-price">--</div>
+                <div class="summary-row">
+                    <span class="summary-value" id="cyb-change">--</span>
+                    <span class="summary-sep">&nbsp;&nbsp;</span>
+                    <span class="summary-percent" id="cyb-percent">--%</span>
+                </div>
+            </div>
+            <!-- 证券公司 -->
+            <div class="summary-item">
+                <div class="summary-label">证券公司</div>
+                <div class="summary-price" id="securities-price">--</div>
+                <div class="summary-row">
+                    <span class="summary-value" id="securities-change">--</span>
+                    <span class="summary-sep">&nbsp;&nbsp;</span>
+                    <span class="summary-percent" id="securities-percent">--%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="etf-tabs">
+            <button class="tab-btn" data-etf="上证指数">上证指数</button>
+            <button class="tab-btn active" data-etf="沪深300">沪深300</button>
+            <button class="tab-btn" data-etf="中证500">中证500</button>
+            <button class="tab-btn" data-etf="中证1000">中证1000</button>
+            <button class="tab-btn" data-etf="科创50">科创50</button>
+            <button class="tab-btn" data-etf="创业板">创业板</button>
+            <button class="tab-btn" data-etf="证券公司">证券公司</button>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <div class="stock-count" id="stock-count">股票数量: --</div>
+                <div class="pagination" id="pagination"></div>
+            </div>
+            
+            <table class="etf-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>股票名称</th>
+                        <th>总市值(亿) <span class="sort-arrow"></span></th>
+                        <th>成交额(亿) <span class="sort-arrow"></span></th>
+                        <th>价格 <span class="sort-arrow"></span></th>
+                        <th>涨跌幅 <span class="sort-arrow"></span></th>
+                        <th>涨跌额</th>
+                        <th>股数</th>
+                        <th>个股变动</th>
+                        <th>贡献度</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <tr>
+                        <td colspan="10" class="loading">加载中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 已取消加载覆盖层：不再弹出“数据更新中” -->
+        <!-- <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <div>数据更新中...</div>
+        </div> -->
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
